@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Centro Cultural Numancia de la Sagra</title>
+
+  <!-- Estilos (CSS) -->
+  <style>
+    :root{
+      --bg: #070b14;
+      --bg-soft: #0d1220;
+      --card: #141a2c;
+      --text: #eef0ff;
+      --muted: #a0a4c0;
+      --accent: #6c9eff;
+      --accent2: #8bffb0;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 10px 25px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #131a33 0, #060710 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Layout base */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: rgba(4,6,14,.92);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .container{
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Navegación */
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:.7rem 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      font-weight:700;
+    }
+    .logo{
+      width:30px;
+      height:30px;
+      border-radius:9px;
+      background:
+        radial-gradient(circle at 20% 0%, #ffe88b 0, transparent 50%),
+        conic-gradient(from 180deg, #6c9eff, #8bffb0, #ffd36b, #6c9eff);
+      box-shadow:0 0 12px rgba(255,255,255,.4);
+    }
+    .brand span:last-child{
+      letter-spacing:.03em;
+      font-size:.95rem;
+    }
+
+    ul.menu{
+      list-style:none;
+      display:flex;
+      gap:.6rem;
+    }
+    ul.menu a{
+      text-decoration:none;
+      color:var(--text);
+      font-size:.85rem;
+      padding:.45rem .8rem;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+    ul.menu a:hover{
+      border-color:rgba(255,255,255,.16);
+      background:rgba(255,255,255,.04);
+    }
+
+    /* Botones */
+    .btn{
+      display:inline-block;
+      padding:.65rem 1rem;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      font-size:.9rem;
+      background:linear-gradient(135deg,#6c9eff,#8bffb0);
+      color:#050713;
+      box-shadow:0 8px 20px rgba(108,158,255,.35);
+    }
+    .btn.secondary{
+      background:#1b2135;
+      color:var(--text);
+      box-shadow:none;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .btn:active{
+      transform:translateY(1px);
+      box-shadow:0 4px 12px rgba(0,0,0,.5);
+    }
+
+    /* Secciones */
+    main{
+      padding-bottom:3rem;
+    }
+    section{
+      padding:2rem 0;
+    }
+    h1{
+      font-size:2rem;
+      margin-bottom:.6rem;
+    }
+    h2{
+      font-size:1.3rem;
+      margin-bottom:.4rem;
+    }
+    h3{
+      font-size:1rem;
+      margin-bottom:.3rem;
+    }
+    p{
+      color:var(--muted);
+      font-size:.93rem;
+      line-height:1.6;
+      margin-bottom:.4rem;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:1.5rem;
+      align-items:center;
+      padding-top:1.8rem;
+    }
+
+    .card{
+      background:linear-gradient(145deg, rgba(255,255,255,.03), rgba(3,5,14,.9));
+      border-radius:14px;
+      padding:1.2rem 1.3rem;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+    }
+    .card-soft{
+      background:rgba(5,8,18,.9);
+      border-radius:14px;
+      padding:1.1rem 1.3rem;
+      border:1px solid rgba(255,255,255,.05);
+    }
+
+    .tagline{
+      font-size:.8rem;
+      text-transform:uppercase;
+      letter-spacing:.15em;
+      color:#b5b9d5;
+      margin-bottom:.3rem;
+    }
+
+    /* Grillas */
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    ul.features{
+      list-style:none;
+      margin-top:.4rem;
+    }
+    ul.features li{
+      font-size:.9rem;
+      color:var(--muted);
+      margin:.18rem 0;
+      position:relative;
+      padding-left:1.1rem;
+    }
+    ul.features li::before{
+      content:"•";
+      position:absolute;
+      left:.1rem;
+      top:.02rem;
+      color:var(--accent2);
+    }
+
+    /* Bloque pseudo-código / datos */
+    .code{
+      background:#0b1022;
+      border-radius:10px;
+      padding:.8rem 1rem;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono";
+      font-size:.8rem;
+      color:#e7e9ff;
+      white-space:pre-wrap;
+      border:1px solid rgba(255,255,255,.11);
+    }
+
+    /* Chatbot */
+    .chat{
+      display:flex;
+      flex-direction:column;
+      height:330px;
+      background:#070a16;
+      border-radius:14px;
+      border:1px solid var(--border);
+      box-shadow:0 10px 25px rgba(0,0,0,.55);
+      padding:.7rem;
+    }
+    .messages{
+      flex:1;
+      overflow-y:auto;
+      display:flex;
+      flex-direction:column;
+      gap:.5rem;
+      padding:.3rem;
+      scrollbar-width:thin;
+    }
+    .msg{
+      max-width:70%;
+      padding:.45rem .85rem;
+      border-radius:16px;
+      background:rgba(255,255,255,.05);
+      font-size:.85rem;
+    }
+    .msg.user{
+      align-self:flex-end;
+      background:rgba(108,158,255,.3);
+    }
+    .msg.bot{
+      align-self:flex-start;
+    }
+    .input-area{
+      display:flex;
+      gap:.6rem;
+      margin-top:.4rem;
+    }
+    .input-area input[type="text"]{
+      flex:1;
+      padding:.55rem .75rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.25);
+      background:#050713;
+      color:var(--text);
+      font-size:.85rem;
+    }
+
+    /* Tabla tipo “ficha” de horarios */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:.4rem;
+      font-size:.85rem;
+    }
+    th, td{
+      padding:.4rem .5rem;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      text-align:left;
+      color:var(--muted);
+    }
+    th{
+      color:#c3c7e5;
+      background:rgba(255,255,255,.04);
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{
+        grid-template-columns:1fr;
+      }
+      .grid-2{
+        grid-template-columns:1fr;
+      }
+      nav{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera y menú -->
+  <header>
+    <div class="container">
+      <nav aria-label="Navegación principal">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>Centro Cultural Numancia de la Sagra</span>
+        </div>
+        <ul class="menu">
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#actividades">Actividades</a></li>
+          <li><a href="#chatbot">Chatbot</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO / INTRO -->
+    <section id="inicio" class="hero">
+      <div class="card">
+        <div class="tagline">Casa de la Cultura · Numancia de la Sagra</div>
+        <h1>Espacio para la cultura, el aprendizaje y la convivencia</h1>
+        <p>
+          La Casa de la Cultura de Numancia de la Sagra es el principal centro cultural del municipio,
+          donde se organizan talleres, exposiciones, teatro, conciertos y actividades para todas las edades.[web:1][web:2]
+        </p>
+        <p>
+          Esta página es un proyecto educativo en el que se simulan las secciones principales de un sitio oficial,
+          integrando diseño moderno y un chatbot básico en el navegador.
+        </p>
+        <div style="margin-top:.7rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+          <a href="#horarios" class="btn">Ver horarios principales</a>
+          <a href="#actividades" class="btn secondary">Agenda cultural</a>
+        </div>
+      </div>
+
+      <div class="card-soft">
+        <h3>Resumen rápido</h3>
+        <ul class="features">
+          <li>Ubicación: Plaza del Ayuntamiento, Numancia de la Sagra (Toledo).[web:1]</li>
+          <li>Uso: Casa de la Cultura / Centro cívico municipal.[web:1][web:7]</li>
+          <li>Programación: teatro, presentaciones de libros, talleres y eventos culturales de temporada.[web:2][web:3][web:6]</li>
+          <li>Servicios: biblioteca pública municipal y actividades juveniles en coordinación con el Ayuntamiento.[web:9][web:3]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos">
+      <h2>Quiénes somos</h2>
+      <div class="grid-2">
+        <div class="card-soft">
+          <p>
+            El centro cultural se encuentra integrado en la estructura del Ayuntamiento de Numancia de la Sagra
+            y funciona como espacio para eventos municipales, asociaciones y colectivos locales.[web:1][web:2]
+          </p>
+          <p>
+            En él se desarrollan actividades como presentaciones de libros, semanas culturales, conciertos al aire libre y talleres formativos,
+            especialmente durante la programación de invierno y verano.[web:2][web:3][web:6]
+          </p>
+          <ul class="features">
+            <li>Salón de actos y auditorio para teatro y conciertos.</li>
+            <li>Salas polivalentes para talleres y cursos.</li>
+            <li>Espacios expositivos para artes plásticas y fotografía.</li>
+          </ul>
+        </div>
+
+        <div class="card-soft">
+          <h3>Datos estructurados (ejemplo)</h3>
+          <div class="code">
+{
+  "nombre": "Casa de la Cultura / Centro Cultural Numancia de la Sagra",
+  "municipio": "Numancia de la Sagra",
+  "provincia": "Toledo",
+  "direccion_aprox": "Plaza del Ayuntamiento, 45230 Numancia de la Sagra",
+  "telefono_contacto": "925 537 433",
+  "entidad": "Ayuntamiento de Numancia de la Sagra"
+}
+          </div>
+          <p style="margin-top:.4rem;">
+            Estos datos son un ejemplo de cómo podrías modelar la información del centro en JSON
+            si luego quisieras usarla desde JavaScript o desde una API.[web:1][web:2]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORARIOS -->
+    <section id="horarios">
+      <h2>Horarios</h2>
+      <div class="grid-2">
+        <div class="card-soft">
+          <h3>Horario de atención general</h3>
+          <p>
+            El horario habitual de atención al público del Ayuntamiento de Numancia de la Sagra
+            suele ser de lunes a viernes de 09:00 a 14:00, y muchas reservas o entradas
+            para actividades culturales se tramitan en ese intervalo.[web:2][web:3]
+          </p>
+          <p>
+            Los horarios específicos de las actividades del centro cultural (teatro, talleres, presentaciones)
+            varían según la programación, generalmente por la tarde o noche.[web:2][web:3][web:6]
+          </p>
+
+          <table aria-label="Tabla de horarios orientativos">
+            <thead>
+              <tr>
+                <th>Día</th>
+                <th>Atención en Ayuntamiento</th>
+                <th>Actividades culturales (orientativo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lunes - Viernes</td>
+                <td>09:00 - 14:00 (gestión de entradas y reservas).[web:2]</td>
+                <td>Talleres y eventos a partir de las 18:00 (según agenda).[web:2][web:3]</td>
+              </tr>
+              <tr>
+                <td>Sábados</td>
+                <td>Según programación especial.</td>
+                <td>Conciertos, teatro y actividades juveniles.[web:3][web:6]</td>
+              </tr>
+              <tr>
+                <td>Domingos</td>
+                <td>Cerrado salvo eventos puntuales.</td>
+                <td>Fiestas culturales, conciertos o torneos (programación festiva).[web:3][web:6]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-soft">
+          <h3>Biblioteca municipal</h3>
+          <p>
+            La Biblioteca Pública Municipal de Numancia de la Sagra, vinculada al centro cultural,
+            tiene un horario de apertura de lunes a viernes por las tardes, aproximadamente de 16:00 a 20:00.[web:9]
+          </p>
+          <ul class="features">
+            <li>Préstamo de libros y material audiovisual.[web:9]</li>
+            <li>Zona de estudio para estudiantes y opositores.[web:9]</li>
+            <li>Actividades de animación a la lectura y clubes de lectura.[web:9]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDADES / AGENDA -->
+    <section id="actividades">
+      <h2>Actividades y agenda cultural</h2>
+      <div class="grid-2">
+        <div class="card-soft">
+          <h3>Ejemplos de programación invernal</h3>
+          <p>
+            En la agenda cultural de invierno se incluyen presentaciones de libros, teatro
+            y talleres especializados como los dedicados a juegos de estrategia y sonoridad.[web:2]
+          </p>
+          <ul class="features">
+            <li>Presentación de libro «Rozando el suelo».[web:2]</li>
+            <li>Taller de Warhammer e iniciación al Magic.[web:2]</li>
+            <li>Taller de sonoridad y ciclo de teatro con obras contemporáneas.[web:2]</li>
+          </ul>
+        </div>
+
+        <div class="card-soft">
+          <h3>Programación de verano</h3>
+          <p>
+            Durante el verano, el municipio despliega una programación vibrante que incluye conciertos
+            al aire libre, actividades juveniles, fiestas con hinchables y concursos.[web:3][web:6]
+          </p>
+          <ul class="features">
+            <li>Conciertos como el de David Civera y tributos musicales.[web:3]</li>
+            <li>Eventos juveniles de rap y concursos en redes sociales.[web:3]</li>
+            <li>Semana cultural con exposiciones, torneos y masterclass de baile.[web:6]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <section id="chatbot">
+      <h2>Chatbot de simulación</h2>
+      <div class="chat" aria-label="Chatbot sobre el centro cultural">
+        <div id="messages" class="messages">
+          <div class="msg bot">
+            Hola, soy el asistente del Centro Cultural de Numancia de la Sagra. ¿Qué quieres saber: horarios, actividades, ubicación o biblioteca?
+          </div>
+        </div>
+        <div class="input-area">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Escribe tu pregunta (ej. 'horarios', 'actividades', 'dónde está')..."
+            aria-label="Entrada de texto para el chatbot"
+          />
+          <button class="btn" id="sendBtn">Enviar</button>
+        </div>
+      </div>
+      <p style="margin-top:.5rem; font-size:.85rem; color:var(--muted);">
+        Este chatbot está basado en reglas simples en JavaScript para el ejercicio.
+        No se conecta a ningún modelo externo de inteligencia artificial.
+      </p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto y redes</h2>
+      <div class="grid-2">
+        <div class="card-soft">
+          <h3>Información básica de contacto</h3>
+          <p>
+            Dirección aproximada: Plaza Ayuntamiento, 45230 Numancia de la Sagra (Toledo).[web:1][web:2]
+          </p>
+          <p>
+            Teléfonos de referencia para la Casa de la Cultura y concejalía de festejos:
+            925 537 433 / 615 651 852.[web:1]
+          </p>
+          <p>
+            Para información actualizada de eventos y cambios de horario es recomendable consultar
+            la web oficial del Ayuntamiento o sus redes sociales.[web:2][web:5][web:10]
+          </p>
+        </div>
+
+        <div class="card-soft">
+          <h3>Presencia en redes</h3>
+          <p>
+            El Ayuntamiento de Numancia de la Sagra difunde la programación cultural y avisos importantes
+            a través de sus cuentas oficiales en redes sociales.[web:5][web:10]
+          </p>
+          <ul class="features">
+            <li>Instagram: <a href="https://www.instagram.com/ayto.numanciadelasagra" target="_blank">ayto.numanciadelasagra</a>.[web:5][web:10]</li>
+            <li>Facebook y otros canales para la biblioteca y agenda cultural.[web:9]</li>
+            <li>Publicaciones periódicas sobre semanas culturales, verano cultural y agenda de invierno.[web:2][web:3][web:6]</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    // Chatbot muy simple basado en coincidencias de palabras clave
+    (function(){
+      const messagesEl = document.getElementById('messages');
+      const inputEl = document.getElementById('userInput');
+      const sendBtn = document.getElementById('sendBtn');
+
+      const rules = [
+        {
+          pattern: /(horario|horarios|hora|apertura|cerrado)/i,
+          answer: "El horario general de gestión de entradas y reservas suele ser de lunes a viernes de 09:00 a 14:00 en el Ayuntamiento. Las actividades del centro cultural se programan normalmente por la tarde o noche según la agenda."
+        },
+        {
+          pattern: /(actividad|actividades|eventos|agenda|programación|teatro|concierto|taller)/i,
+          answer: "La Casa de la Cultura acoge teatro, presentaciones de libros, talleres y conciertos. Te recomiendo revisar la agenda cultural de invierno y verano publicada por el Ayuntamiento para ver fechas concretas."
+        },
+        {
+          pattern: /(biblioteca|libros|estudio|leer)/i,
+          answer: "La Biblioteca Pública Municipal abre de lunes a viernes por la tarde, alrededor de 16:00 a 20:00, y ofrece préstamo, zona de estudio y actividades de animación a la lectura."
+        },
+        {
+          pattern: /(direccion|dirección|ubicacion|ubicación|donde|dónde)/i,
+          answer: "La Casa de la Cultura y el centro cultural se encuentran en el entorno de la Plaza del Ayuntamiento, en Numancia de la Sagra (Toledo). Para la ubicación exacta, es mejor consultar el sitio oficial o mapas en línea."
+        },
+        {
+          pattern: /(contacto|telefono|teléfono|correo|email)/i,
+          answer: "El teléfono de referencia asociado a la Casa de la Cultura y concejalía de festejos es 925 537 433, y también se utiliza el 615 651 852. Para correos electrónicos específicos, se puede consultar la página del Ayuntamiento."
+        },
+        {
+          pattern: /(gracias|thank)/i,
+          answer: "¡De nada! Si te queda alguna duda sobre horarios, actividades o la biblioteca, puedes preguntarme otra vez."
+        }
+      ];
+
+      function addMessage(text, isUser){
+        const div = document.createElement('div');
+        div.className = "msg " + (isUser ? "user" : "bot");
+        div.textContent = text;
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function getAnswer(question){
+        for(const rule of rules){
+          if(rule.pattern.test(question)){
+            return rule.answer;
+          }
+        }
+        return "No estoy seguro de la respuesta exacta. Prueba a preguntar por 'horarios', 'actividades', 'biblioteca' o 'ubicación' y te doy información más concreta.";
+      }
+
+      function handleSend(){
+        const text = (inputEl.value || "").trim();
+        if(!text) return;
+        addMessage(text, true);
+        inputEl.value = "";
+
+        const answer = getAnswer(text);
+        setTimeout(() => addMessage(answer, false), 350);
+      }
+
+      sendBtn.addEventListener('click', handleSend);
+      inputEl.addEventListener('keydown', function(e){
+        if(e.key === "Enter") handleSend();
+      });
+    })();
+  </script>
+</body>
+</html>
